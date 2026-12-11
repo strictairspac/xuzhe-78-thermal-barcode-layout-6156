@@ -15,5 +15,29 @@ export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+
+/** 复核员的签注结论：试印一张，或等明早实扫 */
+export type EndorsementDecision = 'trial_one' | 'wait_scan'
+
+/** 一名复核员在一份校样（演算单）上的原始签注，按 校样+复核员 独立存储 */
+export type Endorsement = {
+  runId: string
+  reviewerId: string
+  reviewerName: string
+  decision: EndorsementDecision
+  note: string
+  at: string
+  updatedAt: string
+}
+
+/** 旧版单条交接签发记录，仅用于历史数据迁移 */
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type State = {
+  items: Item[]
+  runs: Snapshot[]
+  /** 旧版整单签发字段；新版签注已迁至独立 key，迁移完成后留空数组 */
+  handoffs: Handoff[]
+  role: Role
+  /** 本批校样份数（明早整批开印的规模） */
+  batchSize?: number
+}

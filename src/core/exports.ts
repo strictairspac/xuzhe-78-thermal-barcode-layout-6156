@@ -1,8 +1,10 @@
-import type { Handoff, Snapshot } from './types'
+import type { Snapshot } from './types'
 import { meta } from './workspace'
+import { buildVoucher } from './endorsements'
 
-export function exportHandoff(run: Snapshot, handoff?: Handoff) {
-  const text = JSON.stringify({ workspace: meta.title, run, handoff: handoff ?? null }, null, 2)
+export function exportHandoff(run: Snapshot, batchSize: number) {
+  const voucher = buildVoucher(localStorage, run, batchSize)
+  const text = JSON.stringify(voucher, null, 2)
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
   const anchor = Object.assign(document.createElement('a'), {
     href: url,

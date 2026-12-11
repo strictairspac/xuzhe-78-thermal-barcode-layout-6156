@@ -22,7 +22,9 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:unit": "rolldown src/core/endorsements.ts --format esm -o tests/out/endorsements.mjs && node tests/endorsements.test.mjs",
+    "test:e2e": "node tests/e2e.cdp.mjs && node tests/e2e.extra.mjs"
   },
   "engines": {
     "node": "22.23.4"
